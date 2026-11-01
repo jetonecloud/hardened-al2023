@@ -76,15 +76,7 @@
     owner: root
     group: root
     mode: "0644"
-  register: _cwagent_config
-
-- name: Apply and enable the CloudWatch Agent configuration
-  ansible.builtin.command: >-
-    /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
-    -a fetch-config -m ec2
-    -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
-    -s
-  when: _cwagent_config.changed
+  notify: Apply CloudWatch Agent configuration
 
 - name: Ensure amazon-cloudwatch-agent is enabled
   ansible.builtin.systemd_service:

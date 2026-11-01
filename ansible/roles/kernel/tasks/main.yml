@@ -13,8 +13,8 @@
 - name: CIS 1.1.1.x/1.1.9 | Ensure blacklisted modules are not currently loaded
   ansible.builtin.command: "modprobe -r {{ item }}"
   loop: "{{ kernel_blacklist_modules }}"
-  register: _modprobe_remove
-  changed_when: _modprobe_remove.rc == 0
+  register: kernel_modprobe_remove
+  changed_when: kernel_modprobe_remove.rc == 0
   failed_when: false
 
 - name: CIS 1.5.x | Apply kernel process-hardening sysctl settings

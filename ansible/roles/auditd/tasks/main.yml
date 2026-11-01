@@ -23,7 +23,7 @@
   args:
     executable: /bin/bash
   changed_when: false
-  register: _suid_sgid_binaries
+  register: auditd_suid_sgid_binaries
 
 - name: CIS 5.2.3.x/5.2.4.x | Render audit rules (includes discovered privileged binaries)
   ansible.builtin.template:

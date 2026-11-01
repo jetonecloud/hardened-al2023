@@ -13,8 +13,8 @@
 - name: CIS 3.1.1-3.1.4 | Ensure blacklisted protocol modules are not currently loaded
   ansible.builtin.command: "modprobe -r {{ item }}"
   loop: "{{ network_blacklist_modules }}"
-  register: _modprobe_remove_net
-  changed_when: _modprobe_remove_net.rc == 0
+  register: network_modprobe_remove_net
+  changed_when: network_modprobe_remove_net.rc == 0
   failed_when: false
 
 - name: CIS 3.2.x/3.3.x | Apply network parameter hardening
@@ -39,8 +39,8 @@
 
 - name: CIS 3.4.2.1 | Set the default firewalld zone
   ansible.builtin.command: "firewall-cmd --set-default-zone={{ network_firewalld_default_zone }}"
-  register: _fw_zone
-  changed_when: "'default zone' not in _fw_zone.stdout | lower"
+  register: network_fw_zone
+  changed_when: "'default zone' not in network_fw_zone.stdout | lower"
 
 - name: CIS 3.4.2.x | Allow required services through the default zone
   ansible.posix.firewalld:
@@ -61,6 +61,6 @@
   loop: "{{ network_firewalld_allowed_ports }}"
 
 - name: CIS 3.4.2.7 | Ensure firewalld is not masked
-  ansible.builtin.command: systemctl unmask firewalld
-  register: _fw_unmask
-  changed_when: "'Removed' in _fw_unmask.stdout"
+  ansible.builtin.systemd_service:
+    name: firewalld
+    masked: false

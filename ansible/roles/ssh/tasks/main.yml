@@ -40,15 +40,15 @@
   ansible.builtin.find:
     paths: /etc/ssh/sshd_config.d
     patterns: "*.conf"
-  register: _sshd_dropins
+  register: ssh_dropins
 
 - name: CIS 4.2.x | Warn about pre-existing sshd_config.d drop-ins that could override hardening
   ansible.builtin.debug:
     msg: >-
-      WARNING: {{ _sshd_dropins.files | map(attribute='path') | list }}
+      WARNING: {{ ssh_dropins.files | map(attribute='path') | list }}
       exist under /etc/ssh/sshd_config.d and are included AFTER this
       role's settings - they can silently override the hardened values.
-  when: _sshd_dropins.matched > 0
+  when: ssh_dropins.matched > 0
 
 - name: CIS 4.2.2 | Enable and start sshd
   ansible.builtin.systemd_service:

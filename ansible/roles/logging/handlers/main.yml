@@ -8,3 +8,11 @@
   ansible.builtin.systemd_service:
     name: systemd-journald
     state: restarted
+
+- name: Apply CloudWatch Agent configuration
+  ansible.builtin.command: >-
+    /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+    -a fetch-config -m ec2
+    -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+    -s
+  changed_when: true

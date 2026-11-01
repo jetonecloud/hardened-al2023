@@ -79,7 +79,7 @@
 
 ## CIS 5.2.3.6/5.2.4.6/5.2.4.10 - use of privileged (setuid/setgid) commands,
 ## discovered at provisioning time (see tasks/main.yml).
-{% for bin in _suid_sgid_binaries.stdout_lines %}
+{% for bin in auditd_suid_sgid_binaries.stdout_lines %}
 -a always,exit -F path={{ bin }} -F perm=x -F auid>=1000 -F auid!=4294967295 -k privileged
 {% endfor %}
 

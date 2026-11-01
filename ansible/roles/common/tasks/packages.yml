@@ -9,8 +9,8 @@
 
 - name: CIS 1.9 | Ensure system-wide crypto policy is not LEGACY
   ansible.builtin.command: update-crypto-policies --set {{ common_crypto_policy }}
-  register: _crypto_policy
-  changed_when: "'is already set' not in _crypto_policy.stdout"
+  register: common_crypto_policy_set
+  changed_when: "'is already set' not in common_crypto_policy_set.stdout"
 
 - name: Install dnf-automatic (present either way; only enabled if opted in)
   ansible.builtin.dnf:
